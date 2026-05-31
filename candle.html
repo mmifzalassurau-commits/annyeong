@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday | Candle</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- KOF UI Layer -->
+    <div class="kof-ui">
+        <div class="health-bar-container">
+            <div class="health-bar player-1">
+                <div class="bar-fill" style="width: 100%;"></div>
+                <span class="player-name">AIN</span>
+
+            </div>
+            <div class="vs-label">VS</div>
+            <div class="health-bar player-2">
+                <div class="bar-fill" style="width: 100%;"></div>
+                <span class="player-name">MIFZAL</span>
+
+            </div>
+        </div>
+    </div>
+<body>
+    <div class="stars-container" id="stars"></div>
+
+    <main class="container candle-page">
+        <header class="hero fade-in" style="border: 4px double var(--retro-green); padding: 2rem; background: #000;">
+            <div class="round-label">WORLD 2:<br>CANDLE</div>
+            <h1 class="fade-in-delay" style="color: var(--retro-yellow); font-size: 1.5rem; text-shadow: 6px 6px #f00;">
+                BLOW THE CANDLE!</h1><br>
+            <p class="subtitle fade-in-slow" style="font-size: 0.55rem;">Tap "BLOW" / atau klik lilin untuk tiup ✨</p>
+        </header>
+
+        <section class="candle-section" aria-label="Candle blowing experience">
+            <div class="cake-wrap">
+                <div class="cake-base" aria-hidden="true"></div>
+                <div class="cake-sprinkles" aria-hidden="true"></div>
+
+                <div class="candle-row" role="group" aria-label="Candle row">
+                    <button class="candle" type="button" aria-label="Candle 1">
+                        <span class="candle-wax"></span>
+                        <span class="candle-flame" aria-hidden="true"></span>
+                    </button>
+                    <button class="candle" type="button" aria-label="Candle 2">
+                        <span class="candle-wax"></span>
+                        <span class="candle-flame" aria-hidden="true"></span>
+                    </button>
+                    <button class="candle" type="button" aria-label="Candle 3">
+                        <span class="candle-wax"></span>
+                        <span class="candle-flame" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="candle-actions">
+                <button id="blowBtn" class="btn-next" type="button">BLOW ></button>
+                <a class="btn-diary-link" href="next.html" style="display:inline-flex; align-items:center; justify-content:center;">NEXT LEVEL ></a>
+            </div>
+
+            <div class="blow-hint" id="blowHint" aria-live="polite">
+                
+            </div>
+        </section>
+
+        <footer class="fade-in-slow">
+            <p>&copy; RAWRRR !!</p>
+        </footer>
+    </main>
+
+    <audio id="bgMusic" preload="auto" loop>
+        <source src="assets/msc/HAPPY%20BIRTHDAY%20TO%20YOU%20_%20PIANO%20INSTRUMENTAL%20_%20BEST%20HAPPY%20BITHDAY%20MUSIC%202021.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        (function () {
+            const audio = document.getElementById('bgMusic');
+            if (!audio) return;
+
+            const tryPlay = async () => {
+                try {
+                    await audio.play();
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            };
+
+            const AUTO_PLAY_DONE_KEY = 'birthday_bg_music_autoplay';
+            const alreadyTried = localStorage.getItem(AUTO_PLAY_DONE_KEY) === '1';
+            if (!alreadyTried) {
+                localStorage.setItem(AUTO_PLAY_DONE_KEY, '1');
+                document.addEventListener('DOMContentLoaded', () => { tryPlay(); }, { once: true });
+            } else {
+                tryPlay();
+            }
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const candles = Array.from(document.querySelectorAll('.candle'));
+
+            const flameEls = candles.map(c => c.querySelector('.candle-flame'));
+            const blowBtn = document.getElementById('blowBtn');
+            const blowHint = document.getElementById('blowHint');
+
+            function extinguishAll() {
+                candles.forEach((c) => c.classList.add('is-extinguished'));
+            }
+
+            function reset() {
+                candles.forEach((c) => c.classList.remove('is-extinguished'));
+                const mark = document.getElementById('twentySevenOverlay');
+                if (mark) mark.remove();
+            }
+
+            function runTwentySeven() {
+                const overlay = document.createElement('div');
+                overlay.id = 'twentySevenOverlay';
+                overlay.innerHTML = `
+                    <div class="twenty-seven-text">27</div>
+                    <div class="twenty-seven-sub">HBD!</div>
+                `;
+                document.body.appendChild(overlay);
+
+                setTimeout(() => {
+                    overlay.classList.add('show');
+                }, 10);
+
+                // Durasi animasi 27 cuma ~2 detik
+                setTimeout(() => {
+                    overlay.classList.add('hide');
+                    setTimeout(() => overlay.remove(), 350);
+                }, 2000);
+            }
+
+
+            let fired = false;
+            function blow() {
+                if (fired) return;
+                fired = true;
+
+                extinguishAll();
+                
+                setTimeout(runTwentySeven, 600);
+            }
+
+            blowBtn.addEventListener('click', blow);
+            candles.forEach(c => c.addEventListener('click', () => blow()));
+
+            // allow refresh by double click anywhere (optional)
+            document.addEventListener('dblclick', () => {
+                fired = false;
+                blowHint.textContent = 'Tip: klik tombol BLOW. Lepas semua lilin, terus muncul animasi 27 🥳';
+                reset();
+            });
+        })();
+    </script>
+</body>
+</html>
+

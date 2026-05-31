@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday | Elegant Celebration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- KOF UI Layer -->
+    <div class="kof-ui">
+        <div class="health-bar-container">
+            <div class="health-bar player-1">
+                <div class="bar-fill" style="width: 100%;"></div>
+                <span class="player-name">AIN</span>
+
+            </div>
+            <div class="vs-label">VS</div>
+            <div class="health-bar player-2">
+                <div class="bar-fill" style="width: 100%;"></div>
+                <span class="player-name">MIFZAL</span>
+
+            </div>
+        </div>
+    </div>
+<br><br>
+    <main class="container">
+        <header class="hero">
+            <div class="round-label fade-in">ROUND 1</div>
+            <h1 class="fight-label fade-in-delay">FIGHT!</h1>
+            <p class="subtitle fade-in-slow">Level 2026: Birthday Wish</p>
+<p class="zoom-notice fade-in-slow">please zoom kalau x nampak</p>
+        </header>
+
+        <section class="card-section">
+            <div class="card-wrapper" id="card-trigger">
+                <div class="card-box">
+                    <div class="card-front">
+                        <div class="gold-seal">
+                            <span>START</span>
+                        </div>
+                    </div>
+                    <div class="card-inside">
+                        <div class="message-content">
+                            <div class="main-photo-frame">
+                                <img src="assets/img/ain sorang.jpg" alt="Player 1">
+                            </div>
+                            <h2>Dear Nur Ain Syahirah,</h2> 
+                            <p>Di hari istimewamu ini, i just wanna say: semoga setiap harapanmu menjadi kenyataan. Kamu dah luar biasa, jadi teruslah bersinar dan manjadi kesayangan banyak orang, termasuk Mifzal :D. Selamat bertambah usia ! Rawr.</p>
+                            <p class="closing">Saengil Chukkae. <br>from: Mifzal</p>
+                            <div style="margin-top: 25px;">
+<a href="candle.html" class="btn-next">NEXT LEVEL ></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="instruction">INSERT COIN (TAP CARD)</p>
+        </section>
+
+        <footer class="fade-in-slow">
+            <p>&copy; RAWRRR !!</p>
+        </footer>
+    </main>
+
+    <audio id="bgMusic" preload="auto" loop>
+        <source src="assets/msc/HAPPY BIRTHDAY TO YOU _ PIANO INSTRUMENTAL _ BEST HAPPY BITHDAY MUSIC 2021.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <script>
+        (function () {
+            const audio = document.getElementById('bgMusic');
+            if (!audio) return;
+
+            const tryPlay = async () => {
+                try {
+                    await audio.play();
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            };
+
+            const AUTO_PLAY_DONE_KEY = 'birthday_bg_music_autoplay';
+            const alreadyTried = localStorage.getItem(AUTO_PLAY_DONE_KEY) === '1';
+            if (!alreadyTried) {
+                localStorage.setItem(AUTO_PLAY_DONE_KEY, '1');
+                document.addEventListener('DOMContentLoaded', () => { tryPlay(); }, { once: true });
+            } else {
+                tryPlay();
+            }
+
+            // Fallback for browsers that block autoplay: first click/keypress enables audio.
+            const unlock = async () => {
+                await tryPlay();
+                document.removeEventListener('click', unlock);
+                document.removeEventListener('keydown', unlock);
+            };
+            document.addEventListener('click', unlock, { once: true });
+            document.addEventListener('keydown', unlock, { once: true });
+        })();
+    </script>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+

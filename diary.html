@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday | Diary</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars-container" id="stars"></div>
+
+    <main class="container">
+        <header class="hero hero-diary">
+            <div class="round-label fade-in">WORLD 1-3</div>
+            <h1 class="diary-title fade-in-delay">DIARY</h1>
+            <p class="subtitle fade-in-slow">what was done with myself?</p><br><br><br>
+            <p id="promiseAnnounce" class="promise-announce" aria-live="polite">If you read this, dont discuss about it, just to let you know okie ;D </p>
+
+        </header>
+
+        <section class="diary-section fade-in-slow">
+            <div class="diary-card">
+                <button class="btn-promise" id="promiseBtn" type="button">
+                    <span id="promiseWord" class="promise-word">PROMISE?</span>
+
+
+
+                </button>
+
+                <div class="diary-card-top">
+                    <div class="diary-stamp">★</div>
+                    <div class="diary-meta">
+                        <div class="diary-meta-line">LEVEL 2026</div>
+                        <div class="diary-meta-line">DIARY</div>
+                    </div>
+                </div>
+
+                <div class="diary-paper" role="region" aria-label="Diary entry">
+                    <h2>Hai, Annyeong! how are you?</h2>
+                    <p>
+                        Mifzal nak share sikit about my heart hihihi, actually... Im still love you, doesn't matter what happen , but i just act like i doesn't love you, i still kept dream bout you sometimes, and make wanna throwback what happen with us hahahah, and it make me happy, but i wrote this to make you sure that im really² "ikhlas & rela", and wanna see you happy with your life without me, why i doesn't chat you like usually cause, i just want you to forget me and find better than me, and i trust it that you can, kehidupan sehari² mifzal kat sini x boleh nak dibayangkan dah hahahaah, sedangkan kamu umur² dh boleh kawin kan hihihihi, so hmmm i hope you will happy like my wish everyday to you like always 
+
+                    </p>
+                    <p>
+                        Anyway mifzal convo insyaallah 13 ogos, dtg lah if free ye hahaha :P
+
+                    </p>
+                    <p class="diary-signoff">
+                        Sekian,.
+                    </p>
+                </div>
+
+                <div class="diary-actions">
+                    <a class="btn-diary" href="next.html">[ SELECT: BACK ]</a>
+                    <a class="btn-diary" href="final.html">[ FINAL ]</a>
+
+                    <a class="btn-diary btn-diary-home" href="index.html">[ HOME ]</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="fade-in-slow">
+            <p>&copy; RAWRRR !!</p>
+        </footer>
+    </main>
+    <audio id="bgMusic" preload="auto" loop>
+        <source src="assets/msc/Surat_Cinta_Untuk_Starla_Virgoun_Piano_Cover_by_Pianella_Piano_mp3cut.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        (function () {
+            const audio = document.getElementById('bgMusic');
+            if (!audio) return;
+
+            const tryPlay = async () => {
+                try {
+                    await audio.play();
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            };
+
+            const AUTO_PLAY_DONE_KEY = 'birthday_bg_music_autoplay';
+            const alreadyTried = localStorage.getItem(AUTO_PLAY_DONE_KEY) === '1';
+            if (!alreadyTried) {
+                localStorage.setItem(AUTO_PLAY_DONE_KEY, '1');
+                document.addEventListener('DOMContentLoaded', () => { tryPlay(); }, { once: true });
+            } else {
+                tryPlay();
+            }
+
+            // Fallback for browsers that block autoplay: first click/keypress enables audio.
+            const unlock = async () => {
+                await tryPlay();
+                document.removeEventListener('click', unlock);
+                document.removeEventListener('keydown', unlock);
+            };
+            document.addEventListener('click', unlock, { once: true });
+            document.addEventListener('keydown', unlock, { once: true });
+        })();
+    </script>
+
+    <script src="promise.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise - Page 2</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars-container" id="stars"></div>
+
+    <main class="container">
+
+        <header class="hero" style="border: 4px double var(--retro-green); padding: 2rem; background: #000;">
+            <h1 class="fade-in" style="font-size: 1.2rem;">WORLD 3:<br>GALLERY</h1><br>
+            <p class="subtitle fade-in-delay" style="font-size: 0.5rem;">Memories Unlocked!</p>
+            
+            <div class="gallery-grid fade-in-slow">
+                    <div class="photo-frame"><img src="assets/img/zus.jpg" alt="" style="width:100%; height:100%; object-fit:cover;"></div>
+                <div class="photo-frame"><img src="assets/img/atas.jpg" alt="" style="width:100%; height:100%; object-fit:cover;"></div>
+                <div class="photo-frame"><img src="assets/img/train.jpg" alt="" style="width:100%; height:100%; object-fit:cover;"></div>
+                <div class="photo-frame"><img src="assets/img/mirro ain.jpg" alt="" style="width:100%; height:100%; object-fit:cover;"></div>
+            </div>
+
+            <div class="next-actions">
+                <a href="index.html" class="btn-diary-back">[ SELECT: BACK ]</a>
+                <a href="diary.html" class="btn-diary-link">DIARY ></a>
+            </div>
+        </header>
+    </main>
+    <audio id="bgMusic" preload="auto" loop>
+        <source src="assets/msc/Surat_Cinta_Untuk_Starla_Virgoun_Piano_Cover_by_Pianella_Piano_mp3cut.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        (function () {
+            const audio = document.getElementById('bgMusic');
+            if (!audio) return;
+
+            const tryPlay = async () => {
+                try {
+                    await audio.play();
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            };
+
+            const AUTO_PLAY_DONE_KEY = 'birthday_bg_music_autoplay';
+            const alreadyTried = localStorage.getItem(AUTO_PLAY_DONE_KEY) === '1';
+            if (!alreadyTried) {
+                localStorage.setItem(AUTO_PLAY_DONE_KEY, '1');
+                document.addEventListener('DOMContentLoaded', () => { tryPlay(); }, { once: true });
+            } else {
+                tryPlay();
+            }
+
+            const unlock = async () => {
+                await tryPlay();
+                document.removeEventListener('click', unlock);
+                document.removeEventListener('keydown', unlock);
+            };
+            document.addEventListener('click', unlock, { once: true });
+            document.addEventListener('keydown', unlock, { once: true });
+        })();
+    </script>
+</body>
+</html>
